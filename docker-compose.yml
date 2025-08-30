@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  wazuh.manager:
+    image: wazuh/wazuh-manager:4.7.5
+    ports: ["1514:1514/udp", "1515:1515"]
+    environment:
+      - TZ=${TZ:-UTC}
+  wazuh.indexer:
+    image: wazuh/wazuh-indexer:4.7.5
+    environment: ["DISABLE_INSTALL_DEMO_CONFIG=true"]
+    ports: ["9200:9200"]
+  wazuh.dashboard:
+    image: wazuh/wazuh-dashboard:4.7.5
+    ports: ["5601:5601"]
+    depends_on: [wazuh.indexer]
